@@ -412,4 +412,4 @@ Authors acknowledge help from Maxwell Crouse, Asim Munawar, Ramón Fernandez Ast
 
 ## Harbor parity reproduction
 
-See [harbor_parity/README.md](harbor_parity/README.md) for independent input preparation and original-side scoring. The model runner and paired model experiments are still pending; these scripts do not establish agent parity.
+See [harbor_parity/README.md](harbor_parity/README.md) for independent input preparation and original-side scoring. An isolated Codex runner is included; paired model experiments and configuration confirmation remain pending. These scripts do not establish agent parity.
