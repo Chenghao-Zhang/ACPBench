@@ -409,3 +409,7 @@ Example:
 ## 🙏 Acknowledgement
 
 Authors acknowledge help from Maxwell Crouse, Asim Munawar, Ramón Fernandez Astudillo, and Ibrahim Abdelaziz at IBM Research for their help in setting up the code and finetuning. 
+
+## Harbor parity reproduction
+
+See [harbor_parity/README.md](harbor_parity/README.md) for independent input preparation and original-side scoring. The model runner and paired model experiments are still pending; these scripts do not establish agent parity.
