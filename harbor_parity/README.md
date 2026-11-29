@@ -8,7 +8,7 @@ Generate input records (Python dependencies: `jinja2==3.1.6`, `PyYAML==6.0.2`):
 python harbor_parity/prepare.py --output-dir /tmp/acp-inputs --split parity
 ```
 
-`full` covers all 1,040 generative test examples. `parity` covers 104 examples: the first of each ten-example domain block in each of eight reasoning categories. The prompt retains the upstream two-shot examples and appends no hidden data. A file-output instruction is prepended symmetrically on both sides.
+`full` covers all 1,040 generative test examples. `parity` covers 104 examples: the first of each ten-example domain block in each of eight reasoning categories. The prompt retains the upstream two-shot examples and appends no hidden data. The file-output instruction is appended after the final question symmetrically on both sides. A two-task, two-repeat Luna diagnostic saved files in 4/4 suffix trials versus 0/4 prefix trials; this is diagnostic evidence, not formal parity.
 
 The eventual agent runner writes `<answers-dir>/<task-id>/answer.txt`. Score those answers using the same evaluation dependencies as Harbor, notably `kstar-planner==1.6.0`, `tarski[clingo]==0.9.1`, `pddl==0.4.2`, and `lark==1.1.9`:
 

@@ -29,8 +29,8 @@ def main():
             if args.split == 'parity' and index % 10:
                 continue
             task_id = f"acpbench-hard-{category}-{str(example['id']).replace('-', 'n')}"
-            prompt = 'Save your answer to /app/answer.txt.\n\n'
-            prompt += fewshot + '\n\n' + template.render(**example) + '\n'
+            prompt = fewshot + '\n\n' + template.render(**example)
+            prompt += '\n\nSave your answer to /app/answer.txt.\n'
             records.append(dict(task_id=task_id, category=category, prompt=prompt, doc=example))
     (args.output_dir / 'inputs.json').write_text(json.dumps(records, indent=2)+'\n')
     print(f'Prepared {len(records)} original-side records')
