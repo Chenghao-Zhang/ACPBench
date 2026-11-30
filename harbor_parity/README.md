@@ -1,6 +1,6 @@
 # Harbor parity preparation
 
-These scripts operate on the pinned original ACPBench repository and do not import the Harbor adapter. The original upstream evaluator is used unchanged. Exploratory model pilots have completed; the formal parity configuration still awaits team coordination.
+These scripts operate on the pinned original ACPBench repository and do not import the Harbor adapter. The original upstream evaluator is used unchanged. Exploratory model pilots have completed. The contributor-authorized formal configuration is documented below; maintainer approval has not been recorded.
 
 Generate input records (Python dependencies: `jinja2==3.1.6`, `PyYAML==6.0.2`):
 
@@ -27,19 +27,19 @@ and timeout/exit status. Use a fresh output directory per attempt. Review agent
 errors and artifact-copy errors before scoring; a missing artifact caused by
 infrastructure must not silently become a model failure.
 
-Build the proposed pinned CLI environment (no API calls):
+Build the pinned CLI environment (no API calls):
 
 ```bash
-docker build --build-arg CODEX_VERSION=0.118.0 -t planning-parity-codex:0.118.0 harbor_parity
+docker build --build-arg CODEX_VERSION=0.118.0 -t planning-parity-codex:0.118.0-matched harbor_parity
 ```
 
-After team configuration is confirmed, provide `OPENAI_API_KEY` through the
+Provide `OPENAI_API_KEY` through the
 process environment and optionally `OPENAI_BASE_URL`. Run with the agreed model,
 reasoning effort, and search setting explicitly; for example:
 
 ```bash
 python harbor_parity/run_codex.py --inputs /path/to/inputs.json \
-  --output-dir /path/to/new-run --image planning-parity-codex:0.118.0 \
+  --output-dir /path/to/new-run --image planning-parity-codex:0.118.0-matched \
   --codex-version 0.118.0 --model "$PARITY_MODEL" \
   --reasoning-effort "$PARITY_REASONING_EFFORT" --web-search "$PARITY_WEB_SEARCH" \
   --answer-file answer.txt --timeout 1800
