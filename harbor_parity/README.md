@@ -69,3 +69,23 @@ only reasoning effort to medium. The original side scored 1/2 and Harbor scored
 0/2; one and two answer files respectively were missing. This diagnostic does
 not establish parity or reliable file-output compliance. Do not substitute
 answers extracted from chat into the reported file-based scores.
+
+## Matched formal experiment environment
+
+The current experiment uses `planning-parity-codex:0.118.0-matched`, built from
+this directory with `CODEX_VERSION=0.118.0`. System dependency installation now
+includes the same recommended packages as Harbor's Codex installer. The recorded
+package inventory contains 753 packages and matches the observed Harbor setup;
+Codex is 0.118.0, Node is 22.23.5, and Python is 3.12.16.
+
+Use this same image on both sides. For Harbor, an experiment-only copy of each
+task adds `docker_image = "planning-parity-codex:0.118.0-matched"` under
+`[environment]`. No other task content is changed. Harbor detects the pinned
+Codex version and skips installation. Record the local image ID and package
+inventory with the run artifacts; rebuilding later may resolve newer dependencies.
+
+The contributor authorized the current formal settings: `gpt-6-luna`, low
+reasoning effort, disabled web search, a 1,800-second task timeout, and three runs
+per side. This is not a claim of maintainer approval. The provider model alias's
+underlying dated snapshot is unverified. Earlier pilots used a different original
+image dependency set and are not included in formal run arrays.
